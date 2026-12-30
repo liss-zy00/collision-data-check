@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Collision data check: errors in the LAMDA molecular data files"
+message: "If you use this work, please cite this repository and the LAMDA database."
+type: software
+authors:
+  - alias: Lizzy
+repository-code: "https://github.com/liss-zy00/collision-data-check"
+license: MIT
+date-released: 2026-12-30
