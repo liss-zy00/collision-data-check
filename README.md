@@ -49,7 +49,6 @@ We have not compared the file with the original paper (Lanza et al. 2014).
 | Effect of the H₂S error, by temperature and density | [`results/h2s_effect.csv`](results/h2s_effect.csv) |
 | The 51 HCl rates | [`results/hcl_jumps.csv`](results/hcl_jumps.csv) |
 | Every flag in every file | [`results/flags.csv`](results/flags.csv) |
-| The message to LAMDA | [`notice_to_lamda.md`](notice_to_lamda.md) |
 
 ## Reproduce
 

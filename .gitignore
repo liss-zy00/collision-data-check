@@ -8,4 +8,3 @@
 !code/*.sh
 !results/
 !results/*.csv
-!notice_to_lamda.md
