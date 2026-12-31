@@ -1,13 +1,13 @@
 # Collision data check
 
-**In the LAMDA file for ortho-H₂S, one energy level is wrong: level 16 (4₄₁) has the energy of level 8. The file for HCl has collision rates that jump by up to 10,000 times between neighbouring temperatures.**
+**In the LAMDA file for ortho-H₂S, one energy level is wrong: level 16 (4₄₁) has the energy of level 8. The file for HCl has collision rates that jump by up to 10,000 times between neighbouring temperatures. The file for PO has one wrong level too, with a small effect.**
 
 [LAMDA](https://home.strw.leidenuniv.nl/~moldata/) is the reference collection of collision data for radio astronomy. Programs such as RADEX use it to turn line brightness into
 gas density and temperature. This project checks each file against itself.
 
 ## Findings
 
-Seen on 30 December 2026.
+Seen on 30 and 31 December 2026.
 
 **1. `oh2s.dat`: level 16 (4₄₁) is listed at 114.1776 cm⁻¹. It should be 195.6614 cm⁻¹.** The listed number is the energy of level 8 (4₁₄).
 
@@ -40,7 +40,11 @@ Copies of the same file are shipped with [Cloudy](https://gitlab.nublado.org/clo
 Real rates change smoothly. Hyperfine levels of the same J are very close in energy, so values of neighbouring levels were probably swapped at some temperatures.
 We have not compared the file with the original paper (Lanza et al. 2014).
 
-**The rest.** 75 of the 77 files could be read and tested. Other jumps, listed in [`results/flags.csv`](results/flags.csv), are mostly extremely small rates or data scaled from older calculations.
+**3. `PO_hfs.dat`: level 104 is listed at 268.1694 cm⁻¹. It should be 268.7138 cm⁻¹.** The file's own lines 104→96, 106→104 and 108→104 all give 268.7138, which is also the energy of its twin, level 103. The listed decimals (.1694) are those of the next two levels, so it looks like a copying slip. The error is 0.54 cm⁻¹ (0.8 K), so it hardly changes any population. It matters for programs that compute line frequencies from the levels: these three come out 16 GHz off.
+
+**The rest.** All 97 files linked on the site could be read and tested. Other jumps, listed in [`results/flags.csv`](results/flags.csv), are mostly extremely small rates or data scaled from older calculations. In `o++.dat`, the upper energy of line 4→3 is that of the line itself (28528.8 K, should be 29168.8 K).
+
+> **Correction, 31 December 2026.** An earlier version of this page said that LAMDA has 77 files and that 75 could be read. Our first download was incomplete: 20 files were missing and two were cut.
 
 ## Find what you need
 
@@ -48,7 +52,7 @@ We have not compared the file with the original paper (Lanza et al. 2014).
 |---|---|
 | Effect of the H₂S error, by temperature and density | [`results/h2s_effect.csv`](results/h2s_effect.csv) |
 | The 51 HCl rates | [`results/hcl_jumps.csv`](results/hcl_jumps.csv) |
-| Every flag in every file | [`results/flags.csv`](results/flags.csv) |
+| The largest flags in every file | [`results/flags.csv`](results/flags.csv) |
 
 ## Reproduce
 

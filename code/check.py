@@ -51,6 +51,8 @@ def check(f):
 if __name__=='__main__':
     F=sorted(glob.glob('dados/dat/*'))
     with ProcessPoolExecutor(6) as ex: d=pd.DataFrame([x for r in ex.map(check,F) for x in r],columns='arquivo tipo onde valor'.split())
-    d.to_csv('results/flags.csv',index=False); print(len(F),'arquivos')
+    # at most the 100 largest flags of each kind per file; 'total' says how many there were
+    d['total']=d.groupby(['arquivo','tipo']).valor.transform('size')
+    d.sort_values(['arquivo','tipo','valor'],ascending=[True,True,False],kind='stable').groupby(['arquivo','tipo']).head(100).to_csv('results/flags.csv',index=False); print(len(F),'arquivos')
     print(d.groupby(['arquivo','tipo']).agg(n=('valor','size'),max=('valor','max')).to_string())
     for k in ['nao leu','freq','T fora de ordem','enorme','negativa','A<=0']: print('##',k); print(d[d.tipo==k].groupby('arquivo').head(3)[['arquivo','onde']].to_string(header=False,index=False,max_colwidth=130))
